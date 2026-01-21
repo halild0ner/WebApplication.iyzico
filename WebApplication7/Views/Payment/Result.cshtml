@@ -1,0 +1,16 @@
+﻿@* @model Iyzipay.Model.CheckoutForm *@
+@model PaymentResultViewModel
+<h2>Ödeme Sonucu</h2>
+
+@if (Model.PaymentStatus == "SUCCESS")
+{
+    <p style="color:green">✅ Ödeme Başarılı</p>
+    <p>PaymentId: @Model.PaymentId</p>
+    <p>Tutar: @Model.PaidPrice</p>
+    <p>Sipariş No: @Model.OrderId</p>
+}
+else
+{
+    <p style="color:red">❌ Ödeme Başarısız</p>
+    <p>@Model.ErrorMessage</p>
+}
